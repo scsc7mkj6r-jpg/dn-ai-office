@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="kk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DN AI Office</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <script type="importmap">
+    { "imports": {
+        "three": "https://unpkg.com/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://unpkg.com/three@0.170.0/examples/jsm/"
+    } }
+  </script>
+</head>
+<body>
+  <div id="scene"></div>
+
+  <header id="topbar">
+    <div class="brand">🏢 DN AI Office</div>
+    <div id="chips"></div>
+  </header>
+
+  <aside id="panel">
+    <section class="card controls">
+      <button id="btn-run" class="primary">🎬 Жаңа видео жаса</button>
+      <label class="switch"><input type="checkbox" id="autopilot"><span></span> Автопилот</label>
+      <button id="btn-community">💬 Комменттер мен статистика</button>
+      <a id="yt-connect" class="hidden" href="/auth/youtube">▶ YouTube аккаунтын қосу</a>
+    </section>
+
+    <section class="card">
+      <h3>👔 Бастыққа нұсқау</h3>
+      <textarea id="boss-note" rows="2" placeholder="Мысалы: тек қазақша, ғарыш пен технология туралы"></textarea>
+      <button id="btn-note">Сақтау</button>
+    </section>
+
+    <nav class="tabs">
+      <button data-tab="videos" class="active">🎞 Видеолар</button>
+      <button data-tab="log">📜 Журнал</button>
+      <button data-tab="comments">💬 Комменттер</button>
+    </nav>
+    <section id="tab-videos" class="tab active"></section>
+    <section id="tab-log" class="tab"></section>
+    <section id="tab-comments" class="tab"></section>
+  </aside>
+
+  <div id="modal" class="hidden">
+    <div class="modal-box">
+      <button class="close" id="modal-close">✕</button>
+      <video id="modal-video" controls playsinline></video>
+      <div id="modal-info"></div>
+    </div>
+  </div>
+
+  <script type="module" src="/static/office.js"></script>
+  <script type="module" src="/static/ui.js"></script>
+</body>
+</html>
